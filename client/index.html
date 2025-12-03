@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kaatu Calling - Video Conference</title>
+    <meta name="description" content="Professional video calling application with screen sharing and chat">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Join Screen -->
+    <div id="join-screen" class="screen active">
+        <div class="join-container">
+            <div class="logo-section">
+                <div class="logo">
+                    <svg width="60" height="60" viewBox="0 0 60 60" fill="none">
+                        <circle cx="30" cy="30" r="28" fill="url(#gradient1)"/>
+                        <path d="M20 25L30 20L40 25V35L30 40L20 35V25Z" fill="white" opacity="0.9"/>
+                        <defs>
+                            <linearGradient id="gradient1" x1="0" y1="0" x2="60" y2="60">
+                                <stop offset="0%" stop-color="#667eea"/>
+                                <stop offset="100%" stop-color="#764ba2"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <h1>Kaatu Calling</h1>
+                <p class="subtitle">Premium video conferencing experience</p>
+            </div>
+            
+            <div class="join-form">
+                <div class="input-group">
+                    <label for="user-name">Your Name</label>
+                    <input type="text" id="user-name" placeholder="Enter your name" required>
+                </div>
+                
+                <div class="input-group">
+                    <label for="room-id">Room ID</label>
+                    <input type="text" id="room-id" placeholder="Enter room ID or create new">
+                </div>
+                
+                <button id="join-btn" class="primary-btn">
+                    <span>Join Meeting</span>
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M7 4L13 10L7 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </button>
+                
+                <button id="create-room-btn" class="secondary-btn">Create New Room</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Call Screen -->
+    <div id="call-screen" class="screen">
+        <div class="call-header">
+            <div class="room-info">
+                <span class="room-label">Room:</span>
+                <span id="current-room-id" class="room-id-display"></span>
+                <button id="copy-room-btn" class="icon-btn" title="Copy room ID">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <rect x="9" y="9" width="13" height="13" rx="2" stroke-width="2"/>
+                        <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1" stroke-width="2"/>
+                    </svg>
+                </button>
+            </div>
+            
+            <div class="header-actions">
+                <button id="toggle-chat-btn" class="icon-btn" title="Toggle chat">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z" stroke-width="2"/>
+                    </svg>
+                    <span class="badge" id="unread-count">0</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="call-content">
+            <div class="video-grid" id="video-grid">
+                <!-- Video elements will be added here dynamically -->
+            </div>
+
+            <!-- Chat Panel -->
+            <div id="chat-panel" class="chat-panel">
+                <div class="chat-header">
+                    <h3>Chat</h3>
+                    <button id="close-chat-btn" class="icon-btn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M18 6L6 18M6 6l12 12" stroke-width="2"/>
+                        </svg>
+                    </button>
+                </div>
+                <div id="chat-messages" class="chat-messages"></div>
+                <div class="chat-input-container">
+                    <input type="text" id="chat-input" placeholder="Type a message...">
+                    <button id="send-message-btn" class="icon-btn primary">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" stroke-width="2"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="call-controls">
+            <div class="controls-group">
+                <button id="toggle-video-btn" class="control-btn active" title="Toggle video">
+                    <svg class="icon-on" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M23 7l-7 5 7 5V7z" stroke-width="2"/>
+                        <rect x="1" y="5" width="15" height="14" rx="2" stroke-width="2"/>
+                    </svg>
+                    <svg class="icon-off" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M16 16v1a2 2 0 01-2 2H3a2 2 0 01-2-2V7a2 2 0 012-2h2m5.66 0H14a2 2 0 012 2v3.34l1 1L23 7v10" stroke-width="2"/>
+                        <path d="M1 1l22 22" stroke-width="2"/>
+                    </svg>
+                    <span>Video</span>
+                </button>
+
+                <button id="toggle-audio-btn" class="control-btn active" title="Toggle audio">
+                    <svg class="icon-on" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z" stroke-width="2"/>
+                        <path d="M19 10v2a7 7 0 01-14 0v-2M12 19v4M8 23h8" stroke-width="2"/>
+                    </svg>
+                    <svg class="icon-off" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M1 1l22 22M9 9v3a3 3 0 005.12 2.12M15 9.34V4a3 3 0 00-5.94-.6" stroke-width="2"/>
+                        <path d="M17 16.95A7 7 0 015 12v-2m14 0v2a7 7 0 01-.11 1.23M12 19v4M8 23h8" stroke-width="2"/>
+                    </svg>
+                    <span>Mic</span>
+                </button>
+
+                <button id="share-screen-btn" class="control-btn" title="Share screen">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <rect x="2" y="3" width="20" height="14" rx="2" stroke-width="2"/>
+                        <path d="M8 21h8M12 17v4" stroke-width="2"/>
+                    </svg>
+                    <span>Share</span>
+                </button>
+
+                <button id="leave-call-btn" class="control-btn danger" title="Leave call">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M23 1L1 23M17 3l4 4-4 4M7 17l-4 4 4 4" stroke-width="2"/>
+                    </svg>
+                    <span>Leave</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.socket.io/4.6.1/socket.io.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
